@@ -77,6 +77,40 @@ Dark mode ("lamps low") is the `:root[data-mode="dark"]` block.
 - **Menu:** edit `js/menu-data.js` (already filled in from The Library's printed menu). Food items are `{ name, desc, price }`; drinks are grouped lists of `{ name, size, price }`.
 - **Hours:** edit the `HOURS` list at the top of `js/main.js`. It drives the open/closed stamp, the "Open now" pill and the hours card, which groups days that share the same hours (a close time like `2` means 2 am). Also update the fallback hour text in the HTML files.
 - **Happy hour:** edit `HAPPY_HOUR` in `js/main.js`; it drives the live "Starts in… / Happening now" countdown.
+- **Forms:** see "Setting up the forms (Formspree)" below.
+
+---
+
+## Setting up the forms (Formspree)
+
+GitHub Pages only serves files, so the site can't receive form answers by itself.
+[Formspree](https://formspree.io) catches them and emails them to you. The free plan
+covers 50 submissions a month, which is plenty for a class project.
+
+**About 10 minutes, once:**
+
+1. Go to [formspree.io](https://formspree.io) and click **Sign up**. Use the email that
+   should receive the answers (yours for testing, the client's later). Confirm the email
+   Formspree sends you.
+2. In the dashboard, click **+ Add New → New Form**. Name it `Teammate applications`
+   and click **Create Form**.
+3. You'll see an endpoint like `https://formspree.io/f/xyzabcd`. Copy only the ID at the
+   end (`xyzabcd`).
+4. Make a second form the same way, named `Reading list`, and copy its ID.
+5. Open `js/main.js`, find `FORMSPREE` near the top, and paste the IDs between the quotes:
+
+   ```js
+   const FORMSPREE = {
+     application: "xyzabcd",  // Teammate applications
+     readingList: "qrstuvw"   // Reading list
+   };
+   ```
+6. Commit, merge, and wait a minute for GitHub Pages to update. Then send a test
+   application from the live Careers page. The first submission to a new form may ask you
+   to confirm it by email; after that, answers arrive in your inbox.
+
+If a form ID is left blank, that form still checks what people type and shows its
+thank-you message, but nothing is sent.
 
 ---
 
@@ -109,7 +143,7 @@ The site will be live at **https://angelinalang.github.io/fullystacked/** (the r
 | **Angelina Lang** | Repo, hosting, Home page | Turn on GitHub Pages, review PRs, polish Home copy |
 | **Chad Kim** | Photography + slideshows/gallery | Shoot real Library photos with Ally, swap into `images/` |
 | **Ally Khrais** | Menu page | Double-check `menu-data.js` against the printed menu; ask about a PDF version |
-| **Scott Li** | Visit page | Real phone, email, hours, parking notes; add a map embed |
+| **Scott Li** | Visit page | Real phone, email, hours, parking notes (map embed done) |
 | **Farsid Islam** | Careers + email signup | Connect the application and "reading list" forms to Formspree/Mailchimp |
 
 ## Placeholder content to replace
@@ -118,11 +152,12 @@ The site will be live at **https://angelinalang.github.io/fullystacked/** (the r
 - [ ] Add a contact email if the client has one (none found online; phone (405) 366-7465 is from TravelOK)
 - [ ] Founding year: removed until confirmed (the old sign says 1920, but the bar has changed owners)
 - [ ] Photos: real photos are in; the bar-taps and dining-room shots are low-resolution, so reshoot if possible
-- [ ] Instagram/Facebook links (currently `#`)
+- [x] Instagram link (@thelibrarybarandgrillnorman)
+- [ ] Facebook link: hidden in every footer until we have the real page (search for "Facebook:" in the HTML)
 - [ ] Logo (a book icon + text for now)
 
 ## Known issues / questions
 
-- The **Careers form** and **"Join the reading list"** signup don't send anywhere yet. They need a form service.
+- The **Careers form** and **"Join the reading list"** signup send through **Formspree** once their form IDs are filled in at the top of `js/main.js` (see "Updating content"). Until then they only show their thank-you message.
 - The client said **no reservations** (call only) and **no online ordering/delivery**.
 - Confirm with the client: the Library's real hours, whether the kitchen closes before the bar, and how many private rooms there are.

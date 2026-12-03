@@ -21,6 +21,47 @@ const HOURS = {
 //      "Happy hour now / starts in…" line on the Home page.
 const HAPPY_HOUR = { start: 15, end: 18 };
 
+// ---- Form inboxes (Formspree) ----
+//      Our site is just files on GitHub Pages, so it has no server to
+//      receive form answers. Formspree is a free service that catches
+//      them for us and emails them to whoever owns the Formspree form.
+//
+//      To turn a form on (full steps are in the README):
+//        1. Sign up at formspree.io with the email that should get the answers.
+//        2. Create a form. Its address looks like https://formspree.io/f/xyzabcd
+//        3. Copy only the ID at the end (xyzabcd) and paste it between the quotes below.
+//      If an ID is left blank, that form still checks what people typed and
+//      thanks them, but nothing is sent anywhere.
+const FORMSPREE = {
+  application: "mwloggwe",  // Careers page: "Application for teammates"
+  // For now the reading list uses the same Formspree form; its emails have
+  // the subject "New reading list signup" so they're easy to tell apart.
+  // Later, swap in its own form ID (or move it to Mailchimp).
+  readingList: "mwloggwe"   // Every footer: "Join the reading list"
+};
+
+// Sends one form's answers to Formspree. Both forms use this helper.
+//   formId  = an ID from FORMSPREE above
+//   answers = an object like { email: "a@b.com" }; each key becomes a
+//             labeled line in the email the client receives
+// Returns "sent", "failed", or "skipped" (no form ID filled in yet).
+// It's "async" because sending takes a moment; callers "await" the result.
+async function sendForm(formId, answers) {
+  if (!formId) return "skipped"; // form not set up yet, so don't send
+  try {
+    // fetch() sends the answers to Formspree in the background,
+    // so the page never reloads or jumps to another site
+    const response = await fetch(`https://formspree.io/f/${formId}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify(answers) // turn the object into text to send
+    });
+    return response.ok ? "sent" : "failed"; // ok = Formspree accepted it
+  } catch (error) {
+    return "failed"; // offline, blocked, or Formspree is down
+  }
+}
+
 // ---- Mobile navigation ----
 const navToggle = document.querySelector(".nav-toggle");
 const navLinks = document.querySelector(".nav-links");
@@ -157,15 +198,33 @@ updateLive();
 setInterval(updateLive, 30 * 1000);
 
 // ---- "Join the reading list" email signup (footer, every page) ----
-// TODO: connect to the client's email list service (e.g. Mailchimp) when available.
+// Sends to the Formspree form in FORMSPREE.readingList (top of this file).
 document.querySelectorAll(".signup").forEach((form) => {
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault(); // stop the browser's normal page reload
     const input = form.querySelector("input[type=email]");
-    const msg = form.querySelector(".signup-msg");
+    const button = form.querySelector("button[type=submit]");
+    const msg = form.querySelector(".signup-msg"); // the line under the button
+
+    // 1. Check the email looks real before sending anything
     if (!input.value.trim() || !input.checkValidity()) {
       msg.textContent = "Please enter a valid email address.";
       input.focus();
+      return;
+    }
+
+    // 2. Send it. Disabling the button stops double sign-ups from double clicks.
+    button.disabled = true;
+    msg.textContent = "Adding you to the list…";
+    const result = await sendForm(FORMSPREE.readingList, {
+      email: input.value.trim(),
+      _subject: "New reading list signup"
+    });
+    button.disabled = false;
+
+    // 3. Tell the guest how it went
+    if (result === "failed") {
+      msg.textContent = "That didn't go through. Please try again, or call us at (405) 366-7465.";
       return;
     }
     msg.textContent = "You're on the reading list. Thanks!";

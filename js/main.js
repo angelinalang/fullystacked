@@ -215,6 +215,39 @@ document.querySelectorAll("[data-lightbox]").forEach((wall) => {
   box.addEventListener("close", () => frames[current].focus());
 });
 
+// ---- Scroll reveal: sections fade and rise in as you reach them ----
+// Only things below the fold are hidden, so nothing flickers on load.
+// Skipped entirely when the visitor prefers reduced motion.
+if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const targets = document.querySelectorAll([
+    "main .heading", ".story-text", ".story .frame", ".due-card", ".today-grid .bookmark", ".today-grid .note-card",
+    ".cover", ".salon-grid .frame", ".rules", ".visit-grid > *", ".catalog-card", ".services > *",
+    ".perks > *", ".application", ".footer-top"
+  ].join(","));
+  const targetSet = new Set(targets);
+
+  const seen = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      el.classList.add("is-visible");
+      seen.unobserve(el);
+      // Hand the element back to its own hover transitions once it has landed
+      const wait = 900 + parseFloat(el.style.getPropertyValue("--delay") || 0) * 1000;
+      setTimeout(() => el.classList.remove("reveal", "is-visible"), wait);
+    });
+  }, { rootMargin: "0px 0px -10% 0px" });
+
+  targets.forEach((el) => {
+    if (el.getBoundingClientRect().top < window.innerHeight) return; // already on screen
+    // Stagger siblings: cards in a row arrive one after another
+    const peers = [...el.parentElement.children].filter((c) => targetSet.has(c));
+    el.style.setProperty("--delay", `${Math.min(peers.indexOf(el), 4) * 0.12}s`);
+    el.classList.add("reveal");
+    seen.observe(el);
+  });
+}
+
 // ---- Footer year ----
 const year = document.getElementById("year");
 if (year) year.textContent = now.getFullYear();

@@ -225,6 +225,8 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.08; t
   border-radius: 2px 2px 0 0; position: relative;
   box-shadow: inset -3px 0 0 rgba(0,0,0,.18), inset 2px 0 0 rgba(255,255,255,.08);
 }
+/* "band" here means gold bands on the spine, not the page-section .band */
+.spine.band { padding: 0; }
 .spine.band::before, .spine.band::after {
   content: ""; position: absolute; left: 0; right: 0; height: 3px; background: rgba(217,176,98,.85);
 }

@@ -250,7 +250,8 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.08; t
 .frame--tilt { transform: rotate(1.5deg); }
 
 /* ---------- Date-due card (hours) ---------- */
-.today-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 28px; margin-top: 44px; align-items: start; }
+.today-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 44px; align-items: stretch; }
+.today-grid .side-cards { display: contents; }
 .due-card {
   position: relative; background: var(--card); padding: 28px 30px 30px;
   border: 1px solid var(--rule); box-shadow: 0 10px 26px rgba(43,33,24,.12);
@@ -266,7 +267,32 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.08; t
 .due-row strong { font-weight: 700; white-space: nowrap; }
 .due-row.is-today { color: var(--red); font-weight: 700; }
 .due-row.is-today span::after { content: " · today"; font-weight: 600; }
+.due-head { align-items: center; }
 .due-foot { margin-top: 16px; font-size: 15px; color: var(--muted); }
+.due-hours .due-row { font-size: 20px; padding: 18px 0; }
+.due-hours .due-row strong { font-family: var(--display); }
+
+/* "Open now · until 2 am" — a small pill with a glowing dot */
+.live-status {
+  display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px;
+  font: 700 13px/1 var(--display); color: var(--green); background: color-mix(in srgb, var(--green) 14%, transparent);
+}
+.live-status:empty { display: none; }
+.live-status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; animation: pulse 2s ease-in-out infinite; }
+.live-status.is-closed { color: var(--muted); background: color-mix(in srgb, var(--muted) 14%, transparent); }
+.live-status.is-closed::before { animation: none; }
+@keyframes pulse { 50% { box-shadow: 0 0 0 5px transparent; opacity: .45; } }
+
+/* Happy hour countdown inside the red bookmark */
+.hh-status {
+  align-self: flex-start; margin-top: 6px; padding: 6px 12px; border-radius: 999px;
+  font: 700 14px/1 var(--display); background: rgba(0,0,0,.2); color: #f3d58c;
+}
+.hh-status.is-on { background: #f3d58c; color: #5a1a1b; }
+.hh-status--card { width: fit-content; margin-top: 14px; background: color-mix(in srgb, var(--red) 14%, transparent); color: var(--red); }
+.hh-status--card.is-on { background: var(--red); color: var(--card); }
+.due-row--hh small { font: 600 14px/1 var(--body); color: var(--muted); margin-left: 6px; }
+:root[data-mode="dark"] .live-status:not(.is-closed) { color: #a3d4b1; }
 
 .side-cards { display: grid; gap: 22px; }
 .bookmark {
@@ -448,7 +474,7 @@ button.frame:hover { box-shadow: 0 18px 38px rgba(0,0,0,.45), inset 0 0 0 2px rg
 .sample-note { margin-top: 18px; }
 
 /* ---------- Visit page ---------- */
-.visit-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+.visit-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; align-items: start; }
 .catalog-card { background: var(--card); border: 1px solid var(--rule); padding: 30px; box-shadow: 0 10px 26px rgba(43,33,24,.12); display: flex; flex-direction: column; gap: 14px; position: relative; }
 .catalog-card::after { /* catalog card rod hole */
   content: ""; position: absolute; bottom: 14px; left: 50%; width: 18px; height: 18px; border-radius: 50%;
@@ -550,6 +576,7 @@ button.frame:hover { box-shadow: 0 18px 38px rgba(0,0,0,.45), inset 0 0 0 2px rg
   .nav-links .btn { margin-top: 16px; width: 100%; }
 
   .story, .today-grid, .visit-grid, .footer-top { grid-template-columns: minmax(0, 1fr); }
+  .today-grid { gap: 22px; }
   .hero-scrim { background: linear-gradient(0deg, rgba(20,14,9,.9) 0%, rgba(20,14,9,.55) 60%, rgba(20,14,9,.35) 100%); }
   .stamp { width: 96px; height: 96px; font-size: 14px; top: 16px; right: 16px; }
   .slide-dots { bottom: 118px; }

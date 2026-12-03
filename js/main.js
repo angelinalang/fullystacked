@@ -17,6 +17,10 @@ const HOURS = {
   6: { open: 11, close: 2 }
 };
 
+// ---- Happy hour (24-hour clock, every day). Drives the live
+//      "Happy hour now / starts in…" line on the Home page.
+const HAPPY_HOUR = { start: 15, end: 18 };
+
 // ---- Mobile navigation ----
 const navToggle = document.querySelector(".nav-toggle");
 const navLinks = document.querySelector(".nav-links");
@@ -64,33 +68,93 @@ document.querySelectorAll("[data-slideshow]").forEach((box) => {
   if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) start();
 });
 
-// ---- Today's hours: highlight the row and set the rubber stamp ----
+// ---- Time helpers ----
+const DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 const now = new Date();
-const day = now.getDay();
-const hour = now.getHours() + now.getMinutes() / 60;
-const today = HOURS[day];
 
-document.querySelectorAll(`.due-row[data-day="${day}"]`).forEach((row) => row.classList.add("is-today"));
+// 13.5 -> "1:30 pm", 2 -> "2 am", 0 or 24 -> "midnight"
+function fmtHour(h) {
+  if (h % 24 === 0) return "midnight";
+  const hh = Math.floor(h) % 12 || 12;
+  const mm = h % 1 ? `:${String(Math.round((h % 1) * 60)).padStart(2, "0")}` : "";
+  return `${hh}${mm} ${h % 24 >= 12 ? "pm" : "am"}`;
+}
 
-document.querySelectorAll(".stamp").forEach((stamp) => {
-  const fmt = (h) => {
-    const hh = Math.floor(h) % 12 || 12;
-    const mm = h % 1 ? ":30" : "";
-    return `${hh}${mm} ${h >= 12 && h < 24 ? "pm" : "am"}`;
-  };
-  // Still open from last night? (e.g. 1 am counts as yesterday's late hours)
+// 72 minutes -> "1 h 12 min"
+function fmtWait(minutes) {
+  const h = Math.floor(minutes / 60);
+  const m = Math.round(minutes % 60);
+  return [h ? `${h} h` : "", m || !h ? `${m} min` : ""].filter(Boolean).join(" ");
+}
+
+// Are we open right now? Late-night hours count toward the day before.
+function openState(date = new Date()) {
+  const day = date.getDay();
+  const hour = date.getHours() + date.getMinutes() / 60;
+  const today = HOURS[day];
   const yesterday = HOURS[(day + 6) % 7];
   const lateNight = yesterday && yesterday.close < yesterday.open && hour < yesterday.close;
   const overnight = today && today.close < today.open;
   const openToday = today && hour >= today.open && (overnight || hour < today.close);
-  const isOpen = lateNight || openToday;
-  const closesAt = lateNight ? yesterday.close : today?.close;
+  return {
+    isOpen: Boolean(lateNight || openToday),
+    closesAt: lateNight ? yesterday.close : today?.close,
+    opensAt: today?.open ?? 11
+  };
+}
 
-  stamp.classList.toggle("is-closed", !isOpen);
-  stamp.innerHTML = isOpen
-    ? `<span>Open now<small>until ${fmt(closesAt)}</small></span>`
-    : `<span>Closed<small>opens at ${fmt(today?.open ?? 11)}</small></span>`;
+// ---- Hours card: group days that share the same hours ----
+// Seven identical rows become one line: "Every day · 11 am – 2 am".
+document.querySelectorAll("[data-hours]").forEach((box) => {
+  const order = [1, 2, 3, 4, 5, 6, 0]; // Monday first
+  const label = (d) => (HOURS[d] ? `${fmtHour(HOURS[d].open)} – ${fmtHour(HOURS[d].close)}` : "Closed");
+  const groups = [];
+  order.forEach((d) => {
+    const last = groups[groups.length - 1];
+    if (last && last.hours === label(d)) last.days.push(d);
+    else groups.push({ hours: label(d), days: [d] });
+  });
+  const name = (g) => g.days.length === 7 ? "Every day"
+    : g.days.length === 1 ? DAY_NAMES[g.days[0]]
+    : `${DAY_NAMES[g.days[0]]} – ${DAY_NAMES[g.days[g.days.length - 1]]}`;
+
+  box.innerHTML = groups.map((g) => `
+    <div class="due-row${g.days.includes(now.getDay()) && groups.length > 1 ? " is-today" : ""}">
+      <span>${name(g)}</span><strong>${g.hours}</strong>
+    </div>`).join("");
 });
+
+// ---- Live status: rubber stamp, "Open now" line, happy hour ----
+function updateLive() {
+  const date = new Date();
+  const state = openState(date);
+
+  document.querySelectorAll(".stamp").forEach((stamp) => {
+    stamp.classList.toggle("is-closed", !state.isOpen);
+    stamp.innerHTML = state.isOpen
+      ? `<span>Open now<small>until ${fmtHour(state.closesAt)}</small></span>`
+      : `<span>Closed<small>opens at ${fmtHour(state.opensAt)}</small></span>`;
+  });
+
+  document.querySelectorAll("[data-open-status]").forEach((el) => {
+    el.classList.toggle("is-closed", !state.isOpen);
+    el.textContent = state.isOpen ? `Open now · until ${fmtHour(state.closesAt)}` : `Closed · opens ${fmtHour(state.opensAt)}`;
+  });
+
+  const minute = date.getHours() * 60 + date.getMinutes();
+  const hhStart = HAPPY_HOUR.start * 60;
+  const hhEnd = HAPPY_HOUR.end * 60;
+  document.querySelectorAll("[data-happy-hour]").forEach((el) => {
+    el.hidden = false;
+    el.classList.toggle("is-on", minute >= hhStart && minute < hhEnd);
+    el.textContent = minute < hhStart - 180 ? `Today at ${fmtHour(HAPPY_HOUR.start)}`
+      : minute < hhStart ? `Starts in ${fmtWait(hhStart - minute)}`
+      : minute < hhEnd ? `Happening now · ${fmtWait(hhEnd - minute)} left`
+      : `Back tomorrow at ${fmtHour(HAPPY_HOUR.start)}`;
+  });
+}
+updateLive();
+setInterval(updateLive, 30 * 1000);
 
 // ---- "Join the reading list" email signup (footer, every page) ----
 // TODO: connect to the client's email list service (e.g. Mailchimp) when available.

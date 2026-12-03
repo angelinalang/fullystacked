@@ -429,7 +429,18 @@ button.frame:hover { box-shadow: 0 18px 38px rgba(0,0,0,.45), inset 0 0 0 2px rg
 .drawer .pull { width: 64px; height: 12px; border-radius: 0 0 30px 30px; background: linear-gradient(#f0d48e, #8f6526); }
 .drawer[aria-selected="true"] { background: linear-gradient(#8f6239, #7d5232); box-shadow: inset 0 0 0 2px #d9b062, 0 0 0 3px #d9b062; }
 
-.menu-tools { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 18px; margin-top: 28px; }
+.menu-tools {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 18px;
+  margin-top: 16px; padding: 12px 0;
+  /* Stays under the header while you scroll the menu */
+  position: sticky; top: var(--header-h, 88px); z-index: 30; background: var(--paper);
+  transition: box-shadow .25s ease;
+}
+/* Once stuck, the bar's background runs edge to edge with a soft shadow */
+.menu-tools.is-stuck {
+  box-shadow: 0 0 0 100vmax var(--paper), 0 10px 18px -8px rgba(0,0,0,.35);
+  clip-path: inset(0 -100vmax -30px);
+}
 .tags { display: flex; flex-wrap: wrap; gap: 10px; }
 .tag-link {
   padding: 8px 14px 8px 22px; position: relative; text-decoration: none;
@@ -438,10 +449,13 @@ button.frame:hover { box-shadow: 0 18px 38px rgba(0,0,0,.45), inset 0 0 0 2px rg
 }
 .tag-link::before { content: ""; position: absolute; left: 8px; top: 50%; width: 6px; height: 6px; border-radius: 50%; border: 1.5px solid var(--brass); transform: translateY(-50%); }
 .tag-link:hover { border-color: var(--brass); }
+.tag-link { white-space: nowrap; transition: background-color .2s ease, color .2s ease, border-color .2s ease; }
+.tag-link.is-current { background: var(--red); border-color: var(--red); color: var(--card); }
+.tag-link.is-current::before { border-color: var(--card); background: var(--card); }
 .legend { font-size: 15px; color: var(--muted); }
 .legend b { color: var(--green); }
 
-.menu-cat { margin-top: 56px; scroll-margin-top: 110px; }
+.menu-cat { margin-top: 56px; scroll-margin-top: calc(var(--header-h, 88px) + var(--tools-h, 64px) + 16px); }
 .menu-cat-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; padding-bottom: 12px; border-bottom: 2px solid var(--ink); }
 .menu-cat-head h2 { font-size: clamp(30px, 3.4vw, 40px); }
 .menu-cat-head .callno { font: 600 15px/1 var(--display); color: var(--red); }
@@ -607,6 +621,9 @@ button.frame:hover { box-shadow: 0 18px 38px rgba(0,0,0,.45), inset 0 0 0 2px rg
 
 @media (max-width: 600px) {
   body { font-size: 16px; }
+  /* Category bar becomes one swipeable row */
+  .menu-tools .tags { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 calc(var(--pad-x) * -1); padding: 2px var(--pad-x); }
+  .menu-tools .tags::-webkit-scrollbar { display: none; }
   .brand-sub { display: none; }
   .brand-plate { width: 40px; height: 46px; }
   .cover { padding: 34px 28px 30px 44px; min-height: 0; }

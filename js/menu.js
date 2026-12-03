@@ -81,3 +81,48 @@ window.addEventListener("hashchange", () => {
 });
 
 render();
+
+// ---- Sticky category bar: highlight the section you're reading ----
+const header = document.querySelector(".site-header");
+const tools = document.querySelector(".menu-tools");
+
+function measure() {
+  document.documentElement.style.setProperty("--header-h", `${header.offsetHeight}px`);
+  document.documentElement.style.setProperty("--tools-h", `${tools.offsetHeight}px`);
+}
+
+let ticking = false;
+function spy() {
+  ticking = false;
+  const line = header.offsetHeight + tools.offsetHeight + 120;
+  tools.classList.toggle("is-stuck", tools.getBoundingClientRect().top <= header.offsetHeight + 1);
+
+  // The current section is the last one whose top has passed under the bar
+  let current = null;
+  listBox.querySelectorAll(".menu-cat").forEach((cat) => {
+    if (cat.getBoundingClientRect().top <= line) current = cat.id;
+  });
+  // At the very bottom of the page, the last section wins
+  if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+    current = listBox.querySelector(".menu-cat:last-of-type")?.id ?? current;
+  }
+
+  tagsBox.querySelectorAll(".tag-link").forEach((link) => {
+    const on = link.getAttribute("href") === `#${current}`;
+    if (on && !link.classList.contains("is-current")) {
+      // On phones the bar scrolls sideways: bring the active tag into view
+      const left = link.offsetLeft - tagsBox.offsetLeft - 16;
+      if (tagsBox.scrollWidth > tagsBox.clientWidth) tagsBox.scrollTo({ left, behavior: "smooth" });
+    }
+    link.classList.toggle("is-current", on);
+    if (on) link.setAttribute("aria-current", "true");
+    else link.removeAttribute("aria-current");
+  });
+}
+const requestSpy = () => { if (!ticking) { ticking = true; requestAnimationFrame(spy); } };
+
+window.addEventListener("scroll", requestSpy, { passive: true });
+window.addEventListener("resize", () => { measure(); requestSpy(); });
+drawers.forEach((d) => d.addEventListener("click", requestSpy));
+measure();
+spy();

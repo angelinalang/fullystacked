@@ -98,14 +98,10 @@
         </div>
         <div class="today-grid">
         <div class="due-card">
-          <div class="due-head"><h3>Hours</h3></div>
-          <div class="due-row" data-day="1"><span>Monday</span><strong>11 am – 2 am</strong></div>
-          <div class="due-row" data-day="2"><span>Tuesday</span><strong>11 am – 2 am</strong></div>
-          <div class="due-row" data-day="3"><span>Wednesday</span><strong>11 am – 2 am</strong></div>
-          <div class="due-row" data-day="4"><span>Thursday</span><strong>11 am – 2 am</strong></div>
-          <div class="due-row" data-day="5"><span>Friday</span><strong>11 am – 2 am</strong></div>
-          <div class="due-row" data-day="6"><span>Saturday</span><strong>11 am – 2 am</strong></div>
-          <div class="due-row" data-day="0"><span>Sunday</span><strong>11 am – 2 am</strong></div>
+          <div class="due-head"><h3>Hours</h3><span class="live-status" data-open-status></span></div>
+          <div class="due-hours" data-hours>
+            <div class="due-row"><span>Every day</span><strong>11 am – 2 am</strong></div>
+          </div>
           <p class="due-foot">Open late, seven days a week. No reservations — <a href="tel:4053667465">call ahead</a> and we’ll do our best.</p>
         </div>
           <div class="side-cards">
@@ -113,6 +109,7 @@
               <h3>Happy hour</h3>
               <p class="big">Daily · 3–6 pm</p>
               <p>Every draft beer is $2 less than the printed price.</p>
+              <p class="hh-status" data-happy-hour hidden></p>
             </div>
             <div class="note-card">
               <h3>The reading rooms</h3>
@@ -157,11 +154,12 @@
           <h2>Warm corners &amp; good company.</h2>
           <p>A shady brick patio, a long wall of taps, and wood-beamed rooms with green booths.</p>
         </div>
-        <div class="salon-grid">
-          <div class="frame"><img src="images/patio.jpg" alt="Guests on the brick patio under the green awning" loading="lazy"></div>
-          <div class="frame"><img src="images/pizza-sliders.jpg" alt="BBQ chicken pizza and pot roast sliders" loading="lazy"></div>
-          <div class="frame"><img src="images/bar-taps.jpg" alt="Draft taps lined up along the bar" loading="lazy"></div>
-          <div class="frame"><img src="images/dining-room.jpg" alt="The wood-beamed dining room with green booths" loading="lazy"></div>
+        <div class="salon-grid" data-lightbox>
+          <button class="frame" type="button" aria-label="Enlarge photo: Guests on the brick patio under the green awning"><img src="images/patio.jpg" alt="" loading="lazy"></button>
+          <button class="frame" type="button" aria-label="Enlarge photo: BBQ chicken pizza and pot roast sliders"><img src="images/pizza-sliders.jpg" alt="" loading="lazy"></button>
+          <button class="frame" type="button" aria-label="Enlarge photo: Draft taps lined up along the bar"><img src="images/bar-taps.jpg" alt="" loading="lazy"></button>
+          <button class="frame" type="button" aria-label="Enlarge photo: The wood-beamed dining room with green booths"><img src="images/dining-room.jpg" alt="" loading="lazy"></button>
+        </div>
         </div>
       </div>
     </section>

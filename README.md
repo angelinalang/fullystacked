@@ -17,7 +17,7 @@ The design takes after an old reading room: green shelving walls, warm wood, bra
 |---|---|
 | Full-width photo slideshow with a row of book spines along the bottom | Top of every page |
 | "Open now / Closed" rubber stamp | Home hero (uses the hours in `main.js`) |
-| Date-due card for hours (today is highlighted) | Home and Visit |
+| Hours card with a live "Open now" pill and happy hour countdown | Home and Visit |
 | Card-catalog drawers: food on index cards, drinks as ledger lists | Menu |
 | Book covers (Volume I: Kitchen, Volume II: Bar) | Home |
 | Gold-framed photo wall | Home |
@@ -75,7 +75,8 @@ Dark mode ("lamps low") is the `:root[data-mode="dark"]` block.
 ## Updating content
 
 - **Menu:** edit `js/menu-data.js` (already filled in from The Library's printed menu). Food items are `{ name, desc, price }`; drinks are grouped lists of `{ name, size, price }`.
-- **Hours:** edit the `HOURS` list at the top of `js/main.js` (it drives the open/closed stamp and the "today" highlight; a close time like `2` means 2 am), **and** the hour text in the HTML files.
+- **Hours:** edit the `HOURS` list at the top of `js/main.js`. It drives the open/closed stamp, the "Open now" pill and the hours card, which groups days that share the same hours (a close time like `2` means 2 am). Also update the fallback hour text in the HTML files.
+- **Happy hour:** edit `HAPPY_HOUR` in `js/main.js`; it drives the live "Starts in… / Happening now" countdown.
 
 ---
 

@@ -17,6 +17,10 @@ const HOURS = {
   6: { open: 11, close: 2 }
 };
 
+// ---- Happy hour (24-hour clock, every day). Drives the live
+//      "Happy hour now / starts in…" line on the Home page.
+const HAPPY_HOUR = { start: 15, end: 18 };
+
 // ---- Mobile navigation ----
 const navToggle = document.querySelector(".nav-toggle");
 const navLinks = document.querySelector(".nav-links");
@@ -64,33 +68,93 @@ document.querySelectorAll("[data-slideshow]").forEach((box) => {
   if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) start();
 });
 
-// ---- Today's hours: highlight the row and set the rubber stamp ----
+// ---- Time helpers ----
+const DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 const now = new Date();
-const day = now.getDay();
-const hour = now.getHours() + now.getMinutes() / 60;
-const today = HOURS[day];
 
-document.querySelectorAll(`.due-row[data-day="${day}"]`).forEach((row) => row.classList.add("is-today"));
+// 13.5 -> "1:30 pm", 2 -> "2 am", 0 or 24 -> "midnight"
+function fmtHour(h) {
+  if (h % 24 === 0) return "midnight";
+  const hh = Math.floor(h) % 12 || 12;
+  const mm = h % 1 ? `:${String(Math.round((h % 1) * 60)).padStart(2, "0")}` : "";
+  return `${hh}${mm} ${h % 24 >= 12 ? "pm" : "am"}`;
+}
 
-document.querySelectorAll(".stamp").forEach((stamp) => {
-  const fmt = (h) => {
-    const hh = Math.floor(h) % 12 || 12;
-    const mm = h % 1 ? ":30" : "";
-    return `${hh}${mm} ${h >= 12 && h < 24 ? "pm" : "am"}`;
-  };
-  // Still open from last night? (e.g. 1 am counts as yesterday's late hours)
+// 72 minutes -> "1 h 12 min"
+function fmtWait(minutes) {
+  const h = Math.floor(minutes / 60);
+  const m = Math.round(minutes % 60);
+  return [h ? `${h} h` : "", m || !h ? `${m} min` : ""].filter(Boolean).join(" ");
+}
+
+// Are we open right now? Late-night hours count toward the day before.
+function openState(date = new Date()) {
+  const day = date.getDay();
+  const hour = date.getHours() + date.getMinutes() / 60;
+  const today = HOURS[day];
   const yesterday = HOURS[(day + 6) % 7];
   const lateNight = yesterday && yesterday.close < yesterday.open && hour < yesterday.close;
   const overnight = today && today.close < today.open;
   const openToday = today && hour >= today.open && (overnight || hour < today.close);
-  const isOpen = lateNight || openToday;
-  const closesAt = lateNight ? yesterday.close : today?.close;
+  return {
+    isOpen: Boolean(lateNight || openToday),
+    closesAt: lateNight ? yesterday.close : today?.close,
+    opensAt: today?.open ?? 11
+  };
+}
 
-  stamp.classList.toggle("is-closed", !isOpen);
-  stamp.innerHTML = isOpen
-    ? `<span>Open now<small>until ${fmt(closesAt)}</small></span>`
-    : `<span>Closed<small>opens at ${fmt(today?.open ?? 11)}</small></span>`;
+// ---- Hours card: group days that share the same hours ----
+// Seven identical rows become one line: "Every day · 11 am – 2 am".
+document.querySelectorAll("[data-hours]").forEach((box) => {
+  const order = [1, 2, 3, 4, 5, 6, 0]; // Monday first
+  const label = (d) => (HOURS[d] ? `${fmtHour(HOURS[d].open)} – ${fmtHour(HOURS[d].close)}` : "Closed");
+  const groups = [];
+  order.forEach((d) => {
+    const last = groups[groups.length - 1];
+    if (last && last.hours === label(d)) last.days.push(d);
+    else groups.push({ hours: label(d), days: [d] });
+  });
+  const name = (g) => g.days.length === 7 ? "Every day"
+    : g.days.length === 1 ? DAY_NAMES[g.days[0]]
+    : `${DAY_NAMES[g.days[0]]} – ${DAY_NAMES[g.days[g.days.length - 1]]}`;
+
+  box.innerHTML = groups.map((g) => `
+    <div class="due-row${g.days.includes(now.getDay()) && groups.length > 1 ? " is-today" : ""}">
+      <span>${name(g)}</span><strong>${g.hours}</strong>
+    </div>`).join("");
 });
+
+// ---- Live status: rubber stamp, "Open now" line, happy hour ----
+function updateLive() {
+  const date = new Date();
+  const state = openState(date);
+
+  document.querySelectorAll(".stamp").forEach((stamp) => {
+    stamp.classList.toggle("is-closed", !state.isOpen);
+    stamp.innerHTML = state.isOpen
+      ? `<span>Open now<small>until ${fmtHour(state.closesAt)}</small></span>`
+      : `<span>Closed<small>opens at ${fmtHour(state.opensAt)}</small></span>`;
+  });
+
+  document.querySelectorAll("[data-open-status]").forEach((el) => {
+    el.classList.toggle("is-closed", !state.isOpen);
+    el.textContent = state.isOpen ? `Open now · until ${fmtHour(state.closesAt)}` : `Closed · opens ${fmtHour(state.opensAt)}`;
+  });
+
+  const minute = date.getHours() * 60 + date.getMinutes();
+  const hhStart = HAPPY_HOUR.start * 60;
+  const hhEnd = HAPPY_HOUR.end * 60;
+  document.querySelectorAll("[data-happy-hour]").forEach((el) => {
+    el.hidden = false;
+    el.classList.toggle("is-on", minute >= hhStart && minute < hhEnd);
+    el.textContent = minute < hhStart - 180 ? `Today at ${fmtHour(HAPPY_HOUR.start)}`
+      : minute < hhStart ? `Starts in ${fmtWait(hhStart - minute)}`
+      : minute < hhEnd ? `Happening now · ${fmtWait(hhEnd - minute)} left`
+      : `Back tomorrow at ${fmtHour(HAPPY_HOUR.start)}`;
+  });
+}
+updateLive();
+setInterval(updateLive, 30 * 1000);
 
 // ---- "Join the reading list" email signup (footer, every page) ----
 // TODO: connect to the client's email list service (e.g. Mailchimp) when available.
@@ -108,6 +172,81 @@ document.querySelectorAll(".signup").forEach((form) => {
     form.reset();
   });
 });
+
+// ---- Photo wall lightbox: click a framed photo to see it bigger ----
+// Arrow keys (or the arrow buttons) move between photos; Esc closes.
+document.querySelectorAll("[data-lightbox]").forEach((wall) => {
+  const frames = [...wall.querySelectorAll("button.frame")];
+  if (!frames.length) return;
+  const icon = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+
+  const box = document.createElement("dialog");
+  box.className = "lightbox";
+  box.setAttribute("aria-label", "Photo viewer");
+  box.innerHTML = `
+    <figure><div class="frame"><img alt=""></div><figcaption></figcaption></figure>
+    <button class="lightbox-btn lightbox-prev" type="button" aria-label="Previous photo">${icon("m15 18-6-6 6-6")}</button>
+    <button class="lightbox-btn lightbox-next" type="button" aria-label="Next photo">${icon("m9 18 6-6-6-6")}</button>
+    <button class="lightbox-btn lightbox-close" type="button" aria-label="Close" autofocus>${icon("M18 6 6 18M6 6l12 12")}</button>`;
+  document.body.append(box);
+
+  const img = box.querySelector("img");
+  const caption = box.querySelector("figcaption");
+  let current = 0;
+
+  function show(i) {
+    current = (i + frames.length) % frames.length;
+    const source = frames[current].querySelector("img");
+    const text = frames[current].getAttribute("aria-label").replace(/^Enlarge photo: /, "");
+    img.src = source.currentSrc || source.src;
+    img.alt = text;
+    caption.textContent = text;
+  }
+
+  frames.forEach((frame, i) => frame.addEventListener("click", () => { show(i); box.showModal(); }));
+  box.querySelector(".lightbox-prev").addEventListener("click", () => show(current - 1));
+  box.querySelector(".lightbox-next").addEventListener("click", () => show(current + 1));
+  box.querySelector(".lightbox-close").addEventListener("click", () => box.close());
+  box.addEventListener("click", (e) => { if (e.target === box) box.close(); }); // click the dark backdrop
+  box.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") show(current - 1);
+    if (e.key === "ArrowRight") show(current + 1);
+  });
+  box.addEventListener("close", () => frames[current].focus());
+});
+
+// ---- Scroll reveal: sections fade and rise in as you reach them ----
+// Only things below the fold are hidden, so nothing flickers on load.
+// Skipped entirely when the visitor prefers reduced motion.
+if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const targets = document.querySelectorAll([
+    "main .heading", ".story-text", ".story .frame", ".due-card", ".today-grid .bookmark", ".today-grid .note-card",
+    ".cover", ".salon-grid .frame", ".rules", ".visit-grid > *", ".catalog-card", ".services > *",
+    ".perks > *", ".application", ".footer-top"
+  ].join(","));
+  const targetSet = new Set(targets);
+
+  const seen = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      el.classList.add("is-visible");
+      seen.unobserve(el);
+      // Hand the element back to its own hover transitions once it has landed
+      const wait = 900 + parseFloat(el.style.getPropertyValue("--delay") || 0) * 1000;
+      setTimeout(() => el.classList.remove("reveal", "is-visible"), wait);
+    });
+  }, { rootMargin: "0px 0px -10% 0px" });
+
+  targets.forEach((el) => {
+    if (el.getBoundingClientRect().top < window.innerHeight) return; // already on screen
+    // Stagger siblings: cards in a row arrive one after another
+    const peers = [...el.parentElement.children].filter((c) => targetSet.has(c));
+    el.style.setProperty("--delay", `${Math.min(peers.indexOf(el), 4) * 0.12}s`);
+    el.classList.add("reveal");
+    seen.observe(el);
+  });
+}
 
 // ---- Footer year ----
 const year = document.getElementById("year");

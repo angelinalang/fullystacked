@@ -205,7 +205,8 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.08; t
 
 /* ---------- Bookshelf divider ---------- */
 .shelf {
-  display: flex; align-items: flex-end; gap: 2px; overflow: hidden;
+  display: flex; align-items: flex-end; gap: 2px;
+  overflow-x: clip; overflow-y: visible; /* spines can rise above the shelf on hover */
   height: 92px; padding: 0 12px;
   background: linear-gradient(#2a1a0e, #3e2716);
   border-bottom: 14px solid var(--wood);
@@ -222,6 +223,10 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.08; t
 .spine.band::before { top: 14%; }
 .spine.band::after { bottom: 16%; }
 .spine.lean { transform: rotate(-7deg); transform-origin: bottom right; margin-left: 6px; }
+/* Point at a book and it slides up, as if someone is pulling it off the shelf */
+.spine { transition: translate .25s cubic-bezier(.3, 1.6, .5, 1), filter .25s ease; }
+.spine:hover { translate: 0 -14px; filter: brightness(1.15); }
+.spine.lean:hover { translate: 2px -10px; }
 
 /* ---------- Story ---------- */
 .story { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(32px, 6vw, 88px); align-items: center; }

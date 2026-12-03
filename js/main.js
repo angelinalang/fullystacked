@@ -109,6 +109,48 @@ document.querySelectorAll(".signup").forEach((form) => {
   });
 });
 
+// ---- Photo wall lightbox: click a framed photo to see it bigger ----
+// Arrow keys (or the arrow buttons) move between photos; Esc closes.
+document.querySelectorAll("[data-lightbox]").forEach((wall) => {
+  const frames = [...wall.querySelectorAll("button.frame")];
+  if (!frames.length) return;
+  const icon = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+
+  const box = document.createElement("dialog");
+  box.className = "lightbox";
+  box.setAttribute("aria-label", "Photo viewer");
+  box.innerHTML = `
+    <figure><div class="frame"><img alt=""></div><figcaption></figcaption></figure>
+    <button class="lightbox-btn lightbox-prev" type="button" aria-label="Previous photo">${icon("m15 18-6-6 6-6")}</button>
+    <button class="lightbox-btn lightbox-next" type="button" aria-label="Next photo">${icon("m9 18 6-6-6-6")}</button>
+    <button class="lightbox-btn lightbox-close" type="button" aria-label="Close" autofocus>${icon("M18 6 6 18M6 6l12 12")}</button>`;
+  document.body.append(box);
+
+  const img = box.querySelector("img");
+  const caption = box.querySelector("figcaption");
+  let current = 0;
+
+  function show(i) {
+    current = (i + frames.length) % frames.length;
+    const source = frames[current].querySelector("img");
+    const text = frames[current].getAttribute("aria-label").replace(/^Enlarge photo: /, "");
+    img.src = source.currentSrc || source.src;
+    img.alt = text;
+    caption.textContent = text;
+  }
+
+  frames.forEach((frame, i) => frame.addEventListener("click", () => { show(i); box.showModal(); }));
+  box.querySelector(".lightbox-prev").addEventListener("click", () => show(current - 1));
+  box.querySelector(".lightbox-next").addEventListener("click", () => show(current + 1));
+  box.querySelector(".lightbox-close").addEventListener("click", () => box.close());
+  box.addEventListener("click", (e) => { if (e.target === box) box.close(); }); // click the dark backdrop
+  box.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") show(current - 1);
+    if (e.key === "ArrowRight") show(current + 1);
+  });
+  box.addEventListener("close", () => frames[current].focus());
+});
+
 // ---- Footer year ----
 const year = document.getElementById("year");
 if (year) year.textContent = now.getFullYear();

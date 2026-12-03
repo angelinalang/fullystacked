@@ -123,11 +123,13 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.08; t
 .nav { display: flex; align-items: center; gap: 24px; min-height: 84px; }
 
 .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); margin-right: auto; }
-.brand-plate {
-  width: 46px; height: 54px; border: 1.5px solid var(--red); border-radius: 50% 50% 6px 6px / 40% 40% 6px 6px;
-  display: grid; place-items: center; color: var(--red);
-}
-.brand-plate svg { width: 24px; height: 24px; }
+/* GL Dining logo beside the name, with a thin rule between them */
+.brand-logo { display: flex; align-items: center; flex-shrink: 0; padding-right: 14px; border-right: 1px solid var(--rule); }
+.brand-logo img { display: block; height: 30px; width: auto; flex-shrink: 0; } /* never squish the logo */
+/* Show the dark logo in light mode and the light logo in dark mode */
+.logo-for-dark { display: none !important; }
+:root[data-mode="dark"] .logo-for-light { display: none !important; }
+:root[data-mode="dark"] .logo-for-dark { display: block !important; }
 .brand-text { display: flex; flex-direction: column; gap: 3px; }
 .brand-name { font: 700 24px/1 var(--display); letter-spacing: .01em; }
 .brand-sub { font: 600 12px/1 var(--body); color: var(--muted); }
@@ -660,7 +662,10 @@ button[aria-busy="true"], .signup button:disabled { opacity: .6; cursor: progres
   .menu-tools .tags { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 calc(var(--pad-x) * -1); padding: 2px var(--pad-x); }
   .menu-tools .tags::-webkit-scrollbar { display: none; }
   .brand-sub { display: none; }
-  .brand-plate { width: 40px; height: 46px; }
+  .brand-logo { padding-right: 10px; }
+  .brand-logo img { height: 20px; }  /* a little smaller on phones */
+  .brand { gap: 10px; }
+  .brand-name { white-space: nowrap; } /* keep "The Library" on one line */
   .cover { padding: 34px 28px 30px 44px; min-height: 0; }
   .cover h3 { font-size: 32px; }
   .avail-table { border-spacing: 3px; margin-left: -3px; }
@@ -668,6 +673,17 @@ button[aria-busy="true"], .signup button:disabled { opacity: .6; cursor: progres
   .avail-table th[scope="row"] { width: 54px; font-size: 13px; }
   .avail-cell { width: 33px; height: 38px; }
   .avail-cell svg { width: 22px; height: 22px; }
+}
+
+/* Extra-narrow phones (iPhone SE size): shrink the logo and name a bit so nothing overlaps */
+@media (max-width: 380px) {
+  .brand-logo { padding-right: 8px; }
+  .brand-logo img { height: 16px; }
+  .brand { gap: 8px; }
+  .brand-name { font-size: 19px; }
+}
+@media (max-width: 340px) {
+  .brand-logo { border-right: 0; padding-right: 0; } /* drop the thin rule on the tiniest screens */
 }
 
 /* ---------- Scroll reveal (added by main.js) ---------- */

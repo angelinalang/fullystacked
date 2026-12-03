@@ -83,6 +83,16 @@
           <p class="due-foot">Open late, seven days a week. No reservations — <a href="tel:4053667465">call ahead</a> and we’ll do our best.</p>
         </div>
       </div>
+      <!-- Map: a Google Maps embed (no API key needed). To move the pin,
+           change the address after "q=" in the src link below.
+           loading="lazy" waits to load the map until the guest scrolls near it. -->
+      <div class="wrap map-wrap">
+        <div class="frame map-frame">
+          <iframe title="Map showing The Library at 607 W Boyd St, Norman, OK"
+            src="https://maps.google.com/maps?q=Library%20Bar%20%26%20Grill%2C%20607%20W%20Boyd%20St%2C%20Norman%2C%20OK%2073069&amp;z=16&amp;output=embed"
+            loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </div>
+      </div>
       <div class="wrap services">
         <div class="note-card">
           <h3>The reading rooms</h3>
@@ -144,8 +154,10 @@
         <div>
           <h3>Follow along</h3>
           <div class="socials">
-            <a class="social" href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></a>
-            <a class="social" href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+            <!-- Instagram: opens in a new tab so guests don't lose our site -->
+            <a class="social" href="https://www.instagram.com/thelibrarybarandgrillnorman/" target="_blank" rel="noopener" aria-label="The Library on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></a>
+            <!-- Facebook: paste the real page URL into href and delete "hidden" -->
+            <a class="social" href="#" aria-label="The Library on Facebook" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
           </div>
         </div>
         <div>

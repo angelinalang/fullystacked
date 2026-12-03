@@ -90,6 +90,59 @@
             </div>
             <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required></div>
 
+            <!-- ===== Job questions (added for Launch Ready) ===== -->
+            <!-- Which jobs they want. Pick at least one (careers.js checks this). -->
+            <fieldset class="choice-group">
+              <legend class="group-label">Which position(s) are you interested in?</legend>
+              <div class="choices">
+                <label class="choice"><input type="checkbox" name="positions" value="Server"> Server</label>
+                <label class="choice"><input type="checkbox" name="positions" value="Bartender"> Bartender</label>
+                <label class="choice"><input type="checkbox" name="positions" value="Host"> Host</label>
+                <label class="choice"><input type="checkbox" name="positions" value="Kitchen"> Kitchen</label>
+                <label class="choice"><input type="checkbox" name="positions" value="Barback"> Barback</label>
+              </div>
+              <p class="helper" id="positions-helper"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg> Required · pick at least one</p>
+            </fieldset>
+
+            <div class="field-row">
+              <!-- Minimum age: confirm with the client what each role needs -->
+              <fieldset class="choice-group">
+                <legend class="group-label">Are you 18 or older?</legend>
+                <div class="choices">
+                  <label class="choice"><input type="radio" name="adult" value="Yes"> Yes</label>
+                  <label class="choice"><input type="radio" name="adult" value="No"> No</label>
+                </div>
+                <p class="helper" id="adult-helper"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg> Required</p>
+              </fieldset>
+              <!-- The date picker won't allow past dates (careers.js sets the minimum to today) -->
+              <div class="field"><label for="start">When can you start?</label><input id="start" name="start" type="date" required></div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="hours">Hours you’re looking for</label>
+                <select id="hours" name="hours" required>
+                  <option value="">Choose one</option>
+                  <option>Part-time</option>
+                  <option>Full-time</option>
+                  <option>Either</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="heard">How did you hear about us? (optional)</label>
+                <select id="heard" name="heard">
+                  <option value="">Choose one</option>
+                  <option>A friend</option>
+                  <option>Instagram</option>
+                  <option>Walked in</option>
+                  <option>Other</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field"><label for="certs">Any serving or food-handling certifications? (optional)</label><input id="certs" name="certs" type="text" placeholder="e.g. Food handler card"></div>
+            <!-- ===== End of job questions ===== -->
+
             <div class="avail">
               <span class="group-label">When can you work?</span>
               <div class="avail-scroll">
@@ -109,6 +162,8 @@
             <div class="field"><label for="experience">Tell us about yourself (optional)</label><textarea id="experience" name="experience" placeholder="Restaurant, retail, or hospitality experience, or why you’d be great here."></textarea></div>
 
             <p class="form-success" id="form-success" role="status">Thank you! Your application is filed. We’ll reach out if there’s a fit.</p>
+            <!-- Shown by careers.js only if sending to Formspree fails -->
+            <p class="form-error" id="form-error" role="alert">Sorry, your application didn’t go through. Please try again, or call us at <a href="tel:4053667465">(405) 366-7465</a>.</p>
 
             <div class="form-action">
               <p>By submitting, you agree that The Library may contact you about working with us.</p>
@@ -144,8 +199,10 @@
         <div>
           <h3>Follow along</h3>
           <div class="socials">
-            <a class="social" href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></a>
-            <a class="social" href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+            <!-- Instagram: opens in a new tab so guests don't lose our site -->
+            <a class="social" href="https://www.instagram.com/thelibrarybarandgrillnorman/" target="_blank" rel="noopener" aria-label="The Library on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></a>
+            <!-- Facebook: paste the real page URL into href and delete "hidden" -->
+            <a class="social" href="#" aria-label="The Library on Facebook" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
           </div>
         </div>
         <div>

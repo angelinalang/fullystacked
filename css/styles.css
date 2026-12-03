@@ -227,19 +227,17 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.08; t
 .story { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(32px, 6vw, 88px); align-items: center; }
 .story-text { display: flex; flex-direction: column; gap: 18px; }
 .story-text p { max-width: 36em; }
-/* Decorated first letter: gold on a green tile, double brass border */
+/* Decorated first letter: a tall oxblood capital that sits in the
+   text (no box), so the first word still reads as one word */
 .dropcap::first-letter {
   float: left;
-  font: 700 64px/1 var(--display);
-  color: #f0d48e;
-  text-shadow: 0 1px 0 #8f6526, 0 2px 6px rgba(0,0,0,.45);
-  margin: 6px 16px 2px 0;
-  padding: 16px 16px 8px;
-  border: 5px double #c9a24a;
-  background:
-    radial-gradient(circle at 50% 40%, rgba(240,212,142,.18), transparent 60%),
-    repeating-linear-gradient(45deg, rgba(255,255,255,.035) 0 2px, transparent 2px 6px),
-    #1f3328;
+  font: 700 5.1em/.8 var(--display);
+  color: var(--brass);
+  margin: .08em .1em 0 -.02em;
+  padding-top: .04em;
+}
+@supports (initial-letter: 3) {
+  .dropcap::first-letter { float: none; initial-letter: 3; font-size: 1em; line-height: 1; margin: 0 .12em 0 0; padding: 0; }
 }
 .signature { font: 600 17px/1.4 var(--display); color: var(--muted); }
 

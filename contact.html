@@ -91,14 +91,42 @@
           <p class="due-foot">Open late, seven days a week. No reservations — <a href="tel:4053667465">call ahead</a> and we’ll do our best.</p>
         </div>
       </div>
-      <!-- Map: a Google Maps embed (no API key needed). To move the pin,
-           change the address after "q=" in the src link below.
-           loading="lazy" waits to load the map until the guest scrolls near it. -->
-      <div class="wrap map-wrap">
-        <div class="frame map-frame">
-          <iframe title="Map showing The Library at 607 W Boyd St, Norman, OK"
-            src="https://maps.google.com/maps?q=Library%20Bar%20%26%20Grill%2C%20607%20W%20Boyd%20St%2C%20Norman%2C%20OK%2073069&amp;z=16&amp;output=embed"
-            loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      <!-- ===== MAP CARD =====
+           A Google Maps embed (no API key). The buttons above it switch the map
+           between The Library and each parking spot with a soft fade.
+           Spots, rates and notes live in js/parking-data.js; edit that file.
+           js/parking.js builds the buttons and the parking cards. -->
+      <div class="wrap parking" id="parking">
+        <div class="heading">
+          <h2>Getting here &amp; parking.</h2>
+          <p>Metered parking is a short walk east on Boyd.</p>
+        </div>
+        <div class="parking-grid">
+          <div class="map-card" id="map-card">
+            <div class="map-views" id="map-views" aria-label="Show on the map">
+              <!-- Buttons are added by js/parking.js -->
+            </div>
+            <div class="frame map-frame">
+              <div class="gmap" data-gmap>
+                <!-- Two frames on top of each other: the new view loads behind the
+                     old one, then fades in, so the map never flashes blank -->
+                <iframe class="is-front" title="Google map showing The Library at 607 W Boyd St, Norman, OK"
+                  src="https://maps.google.com/maps?q=Library%20Bar%20%26%20Grill%2C%20607%20W%20Boyd%20St%2C%20Norman%2C%20OK%2073069&amp;z=16&amp;output=embed"
+                  loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+                <iframe title="Google map" referrerpolicy="no-referrer-when-downgrade" allowfullscreen tabindex="-1"></iframe>
+                <button class="gmap-shield" type="button"><span>Click to move the map</span></button>
+              </div>
+            </div>
+            <a class="map-open link" id="map-open" href="https://www.google.com/maps/search/?api=1&amp;query=Library%20Bar%20%26%20Grill%2C%20607%20W%20Boyd%20St%2C%20Norman%2C%20OK%2073069" target="_blank" rel="noopener">Open in Google Maps</a>
+          </div>
+          <div class="parking-side">
+            <ul class="parking-list" id="parking-list" aria-label="Nearby parking">
+              <!-- Filled in by js/parking.js. This shows if the script can't load: -->
+              <li class="park-card"><h3>Campus Corner</h3><p>Metered street parking and the Asp Avenue city lot, a few minutes’ walk east on Boyd.</p></li>
+            </ul>
+            <p class="parking-pay" id="parking-pay" hidden></p>
+            <p class="parking-note" id="parking-note" hidden></p>
+          </div>
         </div>
       </div>
       <div class="wrap services">
@@ -183,6 +211,9 @@
   </footer>
 
   <script src="js/main.js"></script>
+  <!-- Map + parking: the spots first, then the code that uses them -->
+  <script src="js/parking-data.js"></script>
+  <script src="js/parking.js"></script>
 
 </body>
 </html>

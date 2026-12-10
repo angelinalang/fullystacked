@@ -154,6 +154,70 @@
       </div>
     </section>
 
+    <!-- COMMUNITY BOARD: "more than a restaurant"
+         A framed cork board with string lights, paper notes and two
+         snapshots of the real Library. -->
+    <section class="band community" id="community">
+      <div class="wrap">
+        <div class="heading heading--center">
+          <h2>Pull up a chair.</h2>
+          <p>New in town or one of our regulars, you’re always welcome here.</p>
+        </div>
+        <div class="corkboard">
+          <!-- String lights pinned at both corners (decoration only) -->
+          <div class="stringlights" aria-hidden="true">
+            <svg class="stringlights-wire" viewBox="0 0 100 60" preserveAspectRatio="none"><path d="M0 8 Q50 100 100 8" vector-effect="non-scaling-stroke"/></svg>
+            <span class="clearpin" style="left:0;top:0"></span><span class="clearpin" style="right:0;top:0"></span>
+            <span class="bulb" style="--x:3.85%;--y:14.8px;--d:0.00s"></span><span class="bulb" style="--x:11.54%;--y:26.8px;--d:0.41s"></span><span class="bulb" style="--x:19.23%;--y:36.6px;--d:0.82s"></span><span class="bulb" style="--x:26.92%;--y:44.2px;--d:1.23s"></span><span class="bulb" style="--x:34.62%;--y:49.6px;--d:1.64s"></span><span class="bulb" style="--x:42.31%;--y:52.9px;--d:2.05s"></span><span class="bulb" style="--x:50.00%;--y:54.0px;--d:2.46s"></span><span class="bulb" style="--x:57.69%;--y:52.9px;--d:0.27s"></span><span class="bulb" style="--x:65.38%;--y:49.6px;--d:0.68s"></span><span class="bulb" style="--x:73.08%;--y:44.2px;--d:1.09s"></span><span class="bulb" style="--x:80.77%;--y:36.6px;--d:1.50s"></span><span class="bulb" style="--x:88.46%;--y:26.8px;--d:1.91s"></span><span class="bulb" style="--x:96.15%;--y:14.8px;--d:2.32s"></span>
+          </div>
+          <!-- To add a note, copy a whole <li class="board-note">…</li> block.
+               Pins: "pushpin pushpin--red", "pushpin pushpin--green", or "clearpin". -->
+          <ul class="board-items" aria-label="Notes from The Library" tabindex="0">
+            <li class="snapshot snapshot--left">
+              <span class="clearpin" style="left:8px;top:-6px" aria-hidden="true"></span>
+              <img src="images/patio.jpg" alt="Guests at tables on The Library's shady brick patio" loading="lazy">
+              <span class="snapshot-cap">Evenings on the patio</span>
+            </li>
+            <li class="board-note">
+              <span class="pushpin pushpin--red" aria-hidden="true"></span>
+              <h3>New in town?</h3>
+              <p>Welcome to Norman! Grab a seat at the bar and say hi. We’ll help you find a new favorite.</p>
+            </li>
+            <li class="board-note board-note--manila">
+              <span class="pushpin pushpin--green" aria-hidden="true"></span>
+              <h3>To our regulars</h3>
+              <p>Thanks for making this place feel like home. Your seat’s always waiting.</p>
+            </li>
+            <li class="board-note board-note--manila">
+              <span class="pushpin pushpin--red" aria-hidden="true"></span>
+              <h3>Got a group?</h3>
+              <p>Birthdays, book clubs, work parties. Our private rooms have space for all of it.</p>
+              <a class="note-link" href="tel:4053667465">Call about a room</a>
+            </li>
+            <li class="board-note board-note--curl">
+              <span class="clearpin" style="left:10px;top:8px" aria-hidden="true"></span><span class="clearpin" style="right:10px;top:8px" aria-hidden="true"></span>
+              <h3>Come as you are</h3>
+              <p>No reservations needed. Just come hungry and we’ll take care of the rest.</p>
+            </li>
+            <li class="snapshot snapshot--right">
+              <span class="clearpin" style="left:8px;top:-6px" aria-hidden="true"></span><span class="clearpin" style="right:8px;top:-6px" aria-hidden="true"></span>
+              <img src="images/dining-room.jpg" alt="The Library's dining room with wood beams and green booths" loading="lazy">
+              <span class="snapshot-cap">Pick a booth, any booth</span>
+            </li>
+          </ul>
+          <!-- Phones only: the notes sit in one row you swipe through -->
+          <p class="board-hint" aria-hidden="true">Swipe to read more <span>→</span></p>
+        </div>
+        <div class="first-visit">
+          <p class="first-visit-line">First time here? Start with these.</p>
+          <div class="hero-actions">
+            <a class="btn" href="menu.html">See the menu</a>
+            <a class="btn btn--ghost" href="contact.html#parking">Directions &amp; parking</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- CHAPTER IV: SALON WALL -->
     <section class="band salon">
       <div class="wrap">
@@ -169,6 +233,55 @@
           <button class="frame" type="button" aria-label="Enlarge photo: The wood-beamed dining room with green booths"><img src="images/dining-room.jpg" alt="" loading="lazy"></button>
         </div>
         </div>
+      </div>
+    </section>
+
+    <!-- RENOVATION SLIDESHOW: swipe or use the arrows to move left and right.
+         ⚠️ PLACEHOLDER PHOTOS until the owner sends real renovation pictures.
+         For now each slide shows today's photo of that part of the house,
+         tagged "Before". When an after photo comes in, add it as a new slide tagged "After".
+         To swap one: put the new photo in images/ (e.g. images/reno-1.jpg),
+         change its src, and write a real alt text and caption.
+         To add a slide: copy a whole <li class="reno-slide">…</li> block.
+         The arrows and swiping work by themselves (see "Renovation slideshow" in js/main.js). -->
+    <section class="band renovation" id="renovation" data-carousel>
+      <div class="wrap reno-head">
+        <div class="heading">
+          <h2>We’re fixing up the place.</h2>
+          <p>Here’s how things look now. New photos are on the way as the work moves along.</p>
+        </div>
+        <div class="reno-controls">
+          <button class="reno-btn" type="button" data-dir="-1" aria-label="Previous photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+          <button class="reno-btn" type="button" data-dir="1" aria-label="Next photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+        </div>
+      </div>
+      <div class="wrap">
+      <ul class="reno-track" tabindex="0" aria-label="Renovation photos. Use the arrow keys or swipe to see more.">
+          <li class="reno-slide">
+            <figure>
+              <div class="frame"><img src="images/bar-taps.jpg" alt="PLACEHOLDER (today's photo): Rows of draft taps along The Library's bar" loading="lazy"></div>
+              <figcaption><span class="reno-step">Before</span> The bar</figcaption>
+            </figure>
+          </li>
+          <li class="reno-slide">
+            <figure>
+              <div class="frame"><img src="images/dining-room.jpg" alt="PLACEHOLDER (today's photo): The dining room with wood beams and green booths" loading="lazy"></div>
+              <figcaption><span class="reno-step">Before</span> The dining room</figcaption>
+            </figure>
+          </li>
+          <li class="reno-slide">
+            <figure>
+              <div class="frame"><img src="images/patio.jpg" alt="PLACEHOLDER (today's photo): The brick patio under the green awning" loading="lazy"></div>
+              <figcaption><span class="reno-step">Before</span> The patio</figcaption>
+            </figure>
+          </li>
+          <li class="reno-slide">
+            <figure>
+              <div class="frame"><img src="images/sign.jpg" alt="PLACEHOLDER (today's photo): The Library Bar & Grill sign by the front door" loading="lazy"></div>
+              <figcaption><span class="reno-step">Before</span> Out front</figcaption>
+            </figure>
+          </li>
+      </ul>
       </div>
     </section>
 

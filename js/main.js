@@ -274,6 +274,43 @@ document.querySelectorAll("[data-lightbox]").forEach((wall) => {
   box.addEventListener("close", () => frames[current].focus());
 });
 
+// ---- Renovation slideshow: scrolls left and right ----
+// The photos sit in one sideways-scrolling row (CSS "scroll-snap" lines each
+// photo up). On phones people just swipe. The arrow buttons scroll one photo
+// at a time and fade out at the ends of the row.
+document.querySelectorAll("[data-carousel]").forEach((box) => {
+  const track = box.querySelector(".reno-track");
+  const prev = box.querySelector('[data-dir="-1"]');
+  const next = box.querySelector('[data-dir="1"]');
+  if (!track) return;
+
+  // How far one "step" is: the width of a slide plus the gap after it
+  const step = () => {
+    const slide = track.querySelector(".reno-slide");
+    return slide ? slide.offsetWidth + parseFloat(getComputedStyle(track).columnGap || 0) : track.clientWidth;
+  };
+  const smooth = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+  const move = (dir) => track.scrollBy({ left: dir * step(), behavior: smooth });
+
+  // Turn the arrows off at the start and end of the row
+  function updateButtons() {
+    const max = track.scrollWidth - track.clientWidth - 2;
+    if (prev) prev.disabled = track.scrollLeft <= 2;
+    if (next) next.disabled = track.scrollLeft >= max;
+  }
+
+  prev?.addEventListener("click", () => move(-1));
+  next?.addEventListener("click", () => move(1));
+  // Keyboard: click or tab into the row, then use the left/right arrow keys
+  track.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") { e.preventDefault(); move(1); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); move(-1); }
+  });
+  track.addEventListener("scroll", updateButtons, { passive: true });
+  window.addEventListener("resize", updateButtons);
+  updateButtons();
+});
+
 // ---- Scroll reveal: sections fade and rise in as you reach them ----
 // Only things below the fold are hidden, so nothing flickers on load.
 // Skipped entirely when the visitor prefers reduced motion.
@@ -281,7 +318,8 @@ if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-mot
   const targets = document.querySelectorAll([
     "main .heading", ".story-text", ".story .frame", ".due-card", ".today-grid .bookmark", ".today-grid .note-card",
     ".cover", ".salon-grid .frame", ".rules", ".visit-grid > *", ".catalog-card", ".services > *",
-    ".perks > *", ".application", ".footer-top"
+    ".perks > *", ".application", ".footer-top",
+    ".corkboard", ".first-visit", ".parking-grid > *"
   ].join(","));
   const targetSet = new Set(targets);
 

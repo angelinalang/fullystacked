@@ -31,9 +31,9 @@ The design takes after an old reading room: green shelving walls, warm wood, bra
 
 | Page | File | What's on it |
 |---|---|---|
-| Home | `index.html` | Story, hours, happy hour, private rooms, menu covers, photo wall, rules, directions |
+| Home | `index.html` | Story, hours, happy hour, menu covers, community board, photo wall, renovation slideshow, rules, directions |
 | Menu | `menu.html` | Food/Drinks drawers, category shortcuts, index cards with V/GF tags |
-| Visit | `contact.html` | Address, phone, email, hours, reading rooms, catering, rules |
+| Visit | `contact.html` | Address, phone, hours, parking map, reading rooms, catering, rules |
 | Careers | `careers.html` | Teammate application with a clickable availability grid |
 
 ## Folder structure
@@ -46,6 +46,8 @@ The design takes after an old reading room: green shelving walls, warm wood, bra
 │   ├── main.js           ← HOURS, nav, lamp/dark mode, slideshow, open stamp, email signup
 │   ├── menu-data.js      ← THE MENU — edit this to change items and prices
 │   ├── menu.js           ← draws the menu page from menu-data.js
+│   ├── parking-data.js   ← VISIT MAP + PARKING: edit this to change spots, rates, notes
+│   ├── parking.js        ← Visit page Google map (switches between The Library and parking) + parking cards
 │   └── careers.js        ← availability grid + form checks
 └── images/               ← photos (placeholders until we shoot real ones)
 ```
@@ -78,6 +80,9 @@ Dark mode ("lamps low") is the `:root[data-mode="dark"]` block.
 - **Hours:** edit the `HOURS` list at the top of `js/main.js`. It drives the open/closed stamp, the "Open now" pill and the hours card, which groups days that share the same hours (a close time like `2` means 2 am). Also update the fallback hour text in the HTML files.
 - **Happy hour:** edit `HAPPY_HOUR` in `js/main.js`; it drives the live "Starts in… / Happening now" countdown.
 - **Forms:** see "Setting up the forms (Formspree)" below.
+- **Parking map (Visit):** edit `js/parking-data.js`. To get a pin's exact spot, right-click it in Google Maps and click the coordinates to copy them. The map is a plain Google Maps embed (no API key); its buttons and the parking cards are built from this file. Rates are from normanok.gov "Where to park and how to pay"; recheck them each semester.
+- **Renovation slideshow (Home):** swap the `src`, `alt` and caption on each `<li class="reno-slide">` in `index.html`. Copy a whole block to add a slide.
+- **Community board (Home):** each notice is an `<li class="notice">` in `index.html`; copy one to add another.
 
 ---
 
@@ -153,8 +158,9 @@ The site will be live at **https://angelinalang.github.io/fullystacked/** (the r
 - [ ] Founding year: removed until confirmed (the old sign says 1920, but the bar has changed owners)
 - [ ] Photos: real photos are in; the bar-taps and dining-room shots are low-resolution, so reshoot if possible
 - [x] Instagram link (@thelibrarybarandgrillnorman)
-- [ ] Facebook link: hidden in every footer until we have the real page (search for "Facebook:" in the HTML)
-- [ ] Logo (a book icon + text for now)
+- [x] Facebook link (facebook.com/LibraryOK)
+- [ ] Renovation slideshow: placeholder photos and captions until the owner sends real renovation pictures
+- [ ] Parking map: check every pin's coordinates in Google Maps (they're approximate), and ask whether The Library has any spaces of its own
 
 ## Known issues / questions
 

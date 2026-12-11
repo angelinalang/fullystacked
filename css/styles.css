@@ -599,22 +599,11 @@ button.frame:hover { box-shadow: 0 18px 38px rgba(0,0,0,.45), inset 0 0 0 2px rg
 .form-error { display: none; padding: 18px 20px; border: 2px solid #c9473f; color: #c9473f; font-weight: 700; }
 .form-error.show { display: block; }
 /* Dim a submit button while its form is sending */
-button[aria-busy="true"], .signup button:disabled { opacity: .6; cursor: progress; }
+button[aria-busy="true"] { opacity: .6; cursor: progress; }
 
 /* ---------- Footer ---------- */
 .site-footer { background: var(--green-deep); color: var(--cream); }
-.footer-top { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 48px; padding: 72px 0 48px; align-items: end; }
-.footer-top h2 { font-size: clamp(32px, 4vw, 46px); }
-.footer-top p { color: var(--cream-dim); margin-top: 10px; }
-.signup { display: flex; flex-wrap: wrap; gap: 10px; }
-.signup label { flex-basis: 100%; font: 700 15px/1 var(--display); color: var(--mustard); }
-.signup input {
-  flex: 1 1 220px; min-height: 50px; padding: 0 16px; font: 400 17px var(--body);
-  background: rgba(244,236,219,.08); color: var(--cream); border: 1px solid rgba(244,236,219,.4); border-radius: 4px;
-}
-.signup input::placeholder { color: var(--cream-dim); }
-.signup-msg { flex-basis: 100%; font-size: 15px; color: var(--mustard); min-height: 1.4em; }
-.footer-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; padding: 36px 0; border-top: 1px solid rgba(244,236,219,.2); }
+.footer-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; padding: 56px 0 36px; }
 .footer-cols h3 { font-size: 17px; color: var(--mustard); margin-bottom: 10px; }
 .footer-cols > div { display: flex; flex-direction: column; gap: 6px; }
 .footer-cols a { text-decoration: none; color: var(--cream); }
@@ -641,7 +630,7 @@ button[aria-busy="true"], .signup button:disabled { opacity: .6; cursor: progres
   .nav-links a:not(.btn) { padding: 15px 0; border-bottom: 1px dashed var(--rule); }
   .nav-links .btn { margin-top: 16px; width: 100%; }
 
-  .story, .today-grid, .visit-grid, .footer-top { grid-template-columns: minmax(0, 1fr); }
+  .story, .today-grid, .visit-grid { grid-template-columns: minmax(0, 1fr); }
   .today-grid { gap: 22px; }
   .hero-scrim { background: linear-gradient(0deg, rgba(20,14,9,.9) 0%, rgba(20,14,9,.55) 60%, rgba(20,14,9,.35) 100%); }
   .stamp { width: 96px; height: 96px; font-size: 14px; top: 16px; right: 16px; }

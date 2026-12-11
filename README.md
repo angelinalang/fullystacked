@@ -43,7 +43,7 @@ The design takes after an old reading room: green shelving walls, warm wood, bra
 ├── css/
 │   └── styles.css        ← design system (colors, fonts) + all styles
 ├── js/
-│   ├── main.js           ← HOURS, nav, lamp/dark mode, slideshow, open stamp, email signup
+│   ├── main.js           ← HOURS, nav, lamp/dark mode, slideshow, open stamp, form sending
 │   ├── menu-data.js      ← THE MENU — edit this to change items and prices
 │   ├── menu.js           ← draws the menu page from menu-data.js
 │   ├── parking-data.js   ← VISIT MAP + PARKING: edit this to change spots, rates, notes
@@ -101,16 +101,14 @@ covers 50 submissions a month, which is plenty for a class project.
    and click **Create Form**.
 3. You'll see an endpoint like `https://formspree.io/f/xyzabcd`. Copy only the ID at the
    end (`xyzabcd`).
-4. Make a second form the same way, named `Reading list`, and copy its ID.
-5. Open `js/main.js`, find `FORMSPREE` near the top, and paste the IDs between the quotes:
+4. Open `js/main.js`, find `FORMSPREE` near the top, and paste the ID between the quotes:
 
    ```js
    const FORMSPREE = {
-     application: "xyzabcd",  // Teammate applications
-     readingList: "qrstuvw"   // Reading list
+     application: "xyzabcd"  // Teammate applications
    };
    ```
-6. Commit, merge, and wait a minute for GitHub Pages to update. Then send a test
+5. Commit, merge, and wait a minute for GitHub Pages to update. Then send a test
    application from the live Careers page. The first submission to a new form may ask you
    to confirm it by email; after that, answers arrive in your inbox.
 
@@ -149,7 +147,7 @@ The site will be live at **https://angelinalang.github.io/fullystacked/** (the r
 | **Chad Kim** | Photography + slideshows/gallery | Shoot real Library photos with Ally, swap into `images/` |
 | **Ally Khrais** | Menu page | Double-check `menu-data.js` against the printed menu; ask about a PDF version |
 | **Scott Li** | Visit page | Real phone, email, hours, parking notes (map embed done) |
-| **Farsid Islam** | Careers + email signup | Connect the application to Formspree/Mailchimp |
+| **Farsid Islam** | Careers | Application form is connected to Formspree; reading list signup removed |
 
 ## Placeholder content to replace
 
@@ -164,6 +162,6 @@ The site will be live at **https://angelinalang.github.io/fullystacked/** (the r
 
 ## Known issues / questions
 
-- The **Careers form** and **"Join the reading list"** signup send through **Formspree** once their form IDs are filled in at the top of `js/main.js` (see "Updating content"). Until then they only show their thank-you message.
+- The **Careers form** sends through **Formspree** using the form ID at the top of `js/main.js` (see "Setting up the forms"). If the ID is blank, it only shows its thank-you message.
 - The client said **no reservations** (call only) and **no online ordering/delivery**.
 - Confirm with the client: the Library's real hours, whether the kitchen closes before the bar, and how many private rooms there are.

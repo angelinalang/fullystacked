@@ -33,14 +33,10 @@ const HAPPY_HOUR = { start: 15, end: 18 };
 //      If an ID is left blank, that form still checks what people typed and
 //      thanks them, but nothing is sent anywhere.
 const FORMSPREE = {
-  application: "mwloggwe",  // Careers page: "Application for teammates"
-  // For now the reading list uses the same Formspree form; its emails have
-  // the subject "New reading list signup" so they're easy to tell apart.
-  // Later, swap in its own form ID (or move it to Mailchimp).
-  readingList: "mwloggwe"   // Every footer: "Join the reading list"
+  application: "mwloggwe"  // Careers page: "Application for teammates"
 };
 
-// Sends one form's answers to Formspree. Both forms use this helper.
+// Sends one form's answers to Formspree (used by the Careers form).
 //   formId  = an ID from FORMSPREE above
 //   answers = an object like { email: "a@b.com" }; each key becomes a
 //             labeled line in the email the client receives
@@ -197,41 +193,6 @@ function updateLive() {
 updateLive();
 setInterval(updateLive, 30 * 1000);
 
-// ---- "Join the reading list" email signup (footer, every page) ----
-// Sends to the Formspree form in FORMSPREE.readingList (top of this file).
-document.querySelectorAll(".signup").forEach((form) => {
-  form.addEventListener("submit", async (event) => {
-    event.preventDefault(); // stop the browser's normal page reload
-    const input = form.querySelector("input[type=email]");
-    const button = form.querySelector("button[type=submit]");
-    const msg = form.querySelector(".signup-msg"); // the line under the button
-
-    // 1. Check the email looks real before sending anything
-    if (!input.value.trim() || !input.checkValidity()) {
-      msg.textContent = "Please enter a valid email address.";
-      input.focus();
-      return;
-    }
-
-    // 2. Send it. Disabling the button stops double sign-ups from double clicks.
-    button.disabled = true;
-    msg.textContent = "Adding you to the list…";
-    const result = await sendForm(FORMSPREE.readingList, {
-      email: input.value.trim(),
-      _subject: "New reading list signup"
-    });
-    button.disabled = false;
-
-    // 3. Tell the guest how it went
-    if (result === "failed") {
-      msg.textContent = "That didn't go through. Please try again, or call us at (405) 366-7465.";
-      return;
-    }
-    msg.textContent = "You're on the reading list. Thanks!";
-    form.reset();
-  });
-});
-
 // ---- Photo wall lightbox: click a framed photo to see it bigger ----
 // Arrow keys (or the arrow buttons) move between photos; Esc closes.
 document.querySelectorAll("[data-lightbox]").forEach((wall) => {
@@ -318,7 +279,7 @@ if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-mot
   const targets = document.querySelectorAll([
     "main .heading", ".story-text", ".story .frame", ".due-card", ".today-grid .bookmark", ".today-grid .note-card",
     ".cover", ".salon-grid .frame", ".rules", ".visit-grid > *", ".catalog-card", ".services > *",
-    ".perks > *", ".application", ".footer-top",
+    ".perks > *", ".application",
     ".corkboard", ".first-visit", ".parking-grid > *"
   ].join(","));
   const targetSet = new Set(targets);

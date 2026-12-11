@@ -810,43 +810,6 @@ button[aria-busy="true"] { opacity: .6; cursor: progress; }
 .first-visit-line { font: 600 clamp(22px, 2.6vw, 28px)/1.2 var(--display); color: var(--red); }
 
 /* =========================================================
-   RENOVATION SLIDESHOW (Home): one row of framed photos
-   that scrolls left and right
-   ========================================================= */
-.reno-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
-.reno-controls { display: flex; gap: 12px; flex: none; }
-.reno-btn {
-  width: 52px; height: 52px; border-radius: 50%; cursor: pointer; display: grid; place-items: center;
-  border: 2px solid var(--ink); background: transparent; color: var(--ink);
-  transition: background-color .2s ease, color .2s ease, opacity .2s ease;
-}
-.reno-btn svg { width: 24px; height: 24px; }
-.reno-btn:hover:not(:disabled) { background: var(--ink); color: var(--paper); }
-.reno-btn:disabled { opacity: .3; cursor: default; }
-.reno-track {
-  /* stays inside the page margins and shows whole photos only:
-     3 at a time on desktop, 2 on tablets, 1 on phones */
-  --gap: clamp(20px, 3vw, 32px);
-  list-style: none; margin: 40px 0 0; padding: 14px 6px 34px; /* room for the frame shadows */
-  display: flex; column-gap: var(--gap);
-  overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 6px;
-  overscroll-behavior-x: contain; scrollbar-width: none;
-}
-.reno-track::-webkit-scrollbar { display: none; }
-.reno-track:focus-visible { outline-offset: 2px; }
-.reno-slide { flex: 0 0 calc((100% - 2 * var(--gap)) / 3); scroll-snap-align: start; }
-.reno-slide figure { margin: 0; display: flex; flex-direction: column; gap: 14px; }
-.reno-slide .frame img { aspect-ratio: 4 / 3; height: auto; } /* every photo the same shape */
-.reno-slide:nth-child(odd) .frame { rotate: -.6deg; }
-.reno-slide:nth-child(even) .frame { rotate: .6deg; }
-.reno-slide figcaption { font: 600 16px/1.4 var(--display); color: var(--muted); }
-.reno-step {
-  display: inline-block; margin-right: 6px; padding: 4px 10px; border-radius: 999px;
-  font: 700 12px/1 var(--display); letter-spacing: .06em; text-transform: uppercase;
-  color: var(--red); background: color-mix(in srgb, var(--red) 14%, transparent);
-}
-
-/* =========================================================
    MAP CARD + PARKING (Visit)
    One Google Maps embed in the gold frame, with buttons above it
    ========================================================= */
@@ -920,7 +883,6 @@ button[aria-busy="true"] { opacity: .6; cursor: progress; }
 
 @media (max-width: 960px) {
   .board-items { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .reno-slide { flex-basis: calc((100% - var(--gap)) / 2); }
   .parking-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 600px) {
@@ -951,8 +913,6 @@ button[aria-busy="true"] { opacity: .6; cursor: progress; }
   .map-view { font-size: 14px; padding: 8px 12px 8px 8px; }
   .parking .map-frame { aspect-ratio: 4 / 5; }
   .parking-list { grid-template-columns: minmax(0, 1fr); }
-  .reno-head { flex-direction: column; align-items: flex-start; }
-  .reno-slide { flex-basis: 100%; }
 }
 
 /* ---------- Scroll reveal (added by main.js) ---------- */

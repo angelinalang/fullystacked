@@ -31,7 +31,7 @@ The design takes after an old reading room: green shelving walls, warm wood, bra
 
 | Page | File | What's on it |
 |---|---|---|
-| Home | `index.html` | Story, hours, happy hour, menu covers, community board, photo wall, renovation slideshow, rules, directions |
+| Home | `index.html` | Story, hours, happy hour, menu covers, community board, photo wall, rules, directions |
 | Menu | `menu.html` | Food/Drinks drawers, category shortcuts, index cards with V/GF tags |
 | Visit | `contact.html` | Address, phone, hours, parking map, reading rooms, catering, rules |
 | Careers | `careers.html` | Teammate application with a clickable availability grid |
@@ -81,7 +81,6 @@ Dark mode ("lamps low") is the `:root[data-mode="dark"]` block.
 - **Happy hour:** edit `HAPPY_HOUR` in `js/main.js`; it drives the live "Starts in… / Happening now" countdown.
 - **Forms:** see "Setting up the forms (Formspree)" below.
 - **Parking map (Visit):** edit `js/parking-data.js`. To get a pin's exact spot, right-click it in Google Maps and click the coordinates to copy them. The map is a plain Google Maps embed (no API key); its buttons and the parking cards are built from this file. Rates are from normanok.gov "Where to park and how to pay"; recheck them each semester.
-- **Renovation slideshow (Home):** swap the `src`, `alt` and caption on each `<li class="reno-slide">` in `index.html`. Copy a whole block to add a slide.
 - **Community board (Home):** each notice is an `<li class="notice">` in `index.html`; copy one to add another.
 
 ---
@@ -157,7 +156,6 @@ The site will be live at **https://angelinalang.github.io/fullystacked/** (the r
 - [ ] Photos: real photos are in; the bar-taps and dining-room shots are low-resolution, so reshoot if possible
 - [x] Instagram link (@thelibrarybarandgrillnorman)
 - [x] Facebook link (facebook.com/LibraryOK)
-- [ ] Renovation slideshow: placeholder photos and captions until the owner sends real renovation pictures
 - [ ] Parking map: check every pin's coordinates in Google Maps (they're approximate), and ask whether The Library has any spaces of its own
 
 ## Known issues / questions

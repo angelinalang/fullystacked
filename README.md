@@ -149,7 +149,7 @@ The site will be live at **https://angelinalang.github.io/fullystacked/** (the r
 | **Chad Kim** | Photography + slideshows/gallery | Shoot real Library photos with Ally, swap into `images/` |
 | **Ally Khrais** | Menu page | Double-check `menu-data.js` against the printed menu; ask about a PDF version |
 | **Scott Li** | Visit page | Real phone, email, hours, parking notes (map embed done) |
-| **Farsid Islam** | Careers + email signup | Connect the application and "reading list" forms to Formspree/Mailchimp |
+| **Farsid Islam** | Careers + email signup | Connect the application to Formspree/Mailchimp |
 
 ## Placeholder content to replace
 
